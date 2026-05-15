@@ -1,0 +1,19 @@
+\section{Managed Portfolios}
+
+The early managed-portfolio diagnostics used monthly-rank quintile long-short returns. Those diagnostics were useful for screening, but they are not the paper-style managed portfolios used in the model-comparison code.
+
+The MATLAB mapping audit identified the paper-style managed-portfolio object as:
+\[
+  x_t = \frac{Z_t' r_t}{N_t},
+\]
+where \(Z_t\) contains rank-demeaned characteristics and \(r_t\) is the selected return outcome. The corresponding second-moment object is
+\[
+  W_t = \frac{Z_t'Z_t}{N_t}.
+\]
+
+The audit constructed \(x_t\) using the transform variant \texttt{matlab\_tiedrank\_minus\_half}. The construction covers v1 and v2, 206 months, 16 characteristics, and three outcome fields. Table~\ref{tab:xt-construction-summary} reports the resulting audit objects.
+
+\input{tables/managed_portfolio_diagnostics}
+\input{tables/xt_construction_summary}
+
+The IPCA matrix feasibility audit found all 1,236 panel-month-outcome matrices feasible. The \(W_t\) object has 316,416 audit rows. These outputs are audit-only model inputs, not production managed-portfolio returns.

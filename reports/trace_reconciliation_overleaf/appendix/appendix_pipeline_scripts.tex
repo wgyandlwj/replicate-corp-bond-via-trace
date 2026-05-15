@@ -1,0 +1,36 @@
+\section{Pipeline Script Summary}
+
+This appendix groups the main audit and construction scripts used in the TRACE reconciliation sequence. The list is compact and emphasizes purpose rather than every internal helper.
+
+\begin{longtable}{p{0.20\textwidth}p{0.34\textwidth}p{0.34\textwidth}}
+\caption{Compact Script Pipeline Summary}
+\label{tab:pipeline-scripts}\\
+\toprule
+Script range & Main role & Notes \\
+\midrule
+\endfirsthead
+\toprule
+Script range & Main role & Notes \\
+\midrule
+\endhead
+52--98 & Source data construction, return candidates, preliminary characteristics, candidate sample, and initial reconciliation audits & Production/source layers were not modified during the later documentation step. \\
+99--102 & Table I return-definition, endpoint/coupon, candidate revision, and near-anchor reconstruction diagnostics & Established that v1 is closer to the anchor and v2 improves Table I fit. \\
+103--107 & v2 diagnostic dry run, construction, and validation & Built a separate diagnostic candidate branch without overwriting v1. \\
+108--111 & v1/v2 side-by-side, decision package, paper-text alignment, and manual adjudication & Established v1 primary and v2 robustness stance. \\
+112--117 & Managed-portfolio preflight, design spec, dry run, validation, and design-choice package & Distinguished descriptive quintile diagnostics from future production design choices. \\
+118--121 & Audit-only managed-portfolio diagnostics and paper-style diagnostic tables & Generated descriptive long-short summaries only. \\
+122--124 & Model-comparison feasibility and original MATLAB-code mapping & Identified \(x_t=Z_t'r_t/N_t\), \(W_t=Z_t'Z_t/N_t\), and MATLAB CONSTANT convention. \\
+125--128 & Paper-style \(x_t\), MKT, IPCA K-grid, and rank-safe design diagnostics & Established \texttt{rank\_safe14\_plus\_constant} as the primary diagnostic IPCA design. \\
+129--132 & IPCA model table, OOS diagnostics, OOS comparison, and supervisor summary package & Clarified held-out-parameter versus strict-forecast interpretation. \\
+133--135 & FF/BBW factor availability, four-model diagnostics, and aligned common-window comparison & Established the diagnostic ranking IPCA \(>\) BBW4 \(>\) TRACE EW MKT \(>\) FF5. \\
+\bottomrule
+\end{longtable}
+
+Key audit-output folders include:
+\begin{itemize}
+  \item \texttt{data/audit/phase2/trace\_results\_summary\_package/}
+  \item \texttt{data/audit/phase2/trace\_four\_model\_common\_window\_aligned/}
+  \item \texttt{data/audit/phase2/trace\_characteristic\_managed\_portfolio\_xt/}
+  \item \texttt{data/audit/phase2/original\_matlab\_code\_mapping/}
+  \item \texttt{data/audit/phase2/trace\_paper\_manual\_adjudication/}
+\end{itemize}

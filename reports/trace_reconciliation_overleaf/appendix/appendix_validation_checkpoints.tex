@@ -1,0 +1,29 @@
+\section{Validation and Checkpoint Summary}
+
+Earlier phases created explicit audit checkpoints before the workflow switched to lean audit mode. The checkpoints documented that v1 remained unchanged, v2 was produced as a separate diagnostic branch, duplicate panel keys were zero, and no forbidden scaled/final/cap/winsor/full-Merton columns were introduced.
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Selected Validation Milestones}
+\label{tab:validation-milestones}
+\begin{tabular}{p{0.24\textwidth}p{0.18\textwidth}p{0.46\textwidth}}
+\toprule
+Milestone & Status & Main conclusion \\
+\midrule
+Initial TRACE paper reconciliation & PASS & Candidate sample 144,641 rows / 4,362 bonds, close to paper anchor. \\
+Return-definition diagnostic & PASS & RF proxy close; excess-return distribution still not exact. \\
+Endpoint/coupon audit & PASS & Remaining mismatch appears more coupon/representative-rule driven than endpoint-price driven. \\
+V2 diagnostic production & PASS & Separate v2 branch has 143,881 rows / 4,353 bonds and is a strict subset of v1. \\
+V2 validation & PASS & No return-field changes, duplicate keys, non-extreme membership violations, or maturity violations. \\
+v1/v2 side-by-side & PASS & v1 closer to sample anchor; v2 improves Table I fit. \\
+Paper/manual adjudication & PASS & Many paper-rule details remain ambiguous or engineering choices. \\
+Managed-portfolio and IPCA audits & PASS & \(x_t\), \(W_t\), MKT, FF5, BBW4, and IPCA diagnostics are feasible. \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item This table summarizes prior audit records. It is not a new validation script.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

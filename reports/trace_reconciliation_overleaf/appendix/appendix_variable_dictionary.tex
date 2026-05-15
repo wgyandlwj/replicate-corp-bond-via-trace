@@ -1,0 +1,36 @@
+\section{Variable Dictionary Summary}
+
+The current variable set combines exact or close mappings, proxy mappings, and unavailable paper variables. Table~\ref{tab:variable-dictionary} lists the main audit status.
+
+\begin{longtable}{p{0.22\textwidth}p{0.28\textwidth}p{0.16\textwidth}p{0.22\textwidth}}
+\caption{Characteristic Mapping Summary}
+\label{tab:variable-dictionary}\\
+\toprule
+Paper characteristic & Candidate field(s) & Mapping & Notes \\
+\midrule
+\endfirsthead
+\toprule
+Paper characteristic & Candidate field(s) & Mapping & Notes \\
+\midrule
+\endhead
+Rating / grade & \texttt{begin\_grade}, \texttt{end\_grade} & Exact/close & Complete in v1/v2. \\
+Coupon & \texttt{begin\_cpn\_rt}, \texttt{end\_cpn\_rt} & Exact/close & Duplicate coupon variants created rank redundancy. \\
+Maturity & \texttt{remaining\_maturity\_years} & Exact/close & v2 requires maturity 1--30 years. \\
+Equity market cap & \texttt{daily\_market\_equity\_asof\_candidate} & Exact/close & Complete in v1/v2. \\
+Equity volatility & \texttt{daily\_equity\_volatility\_252d\_candidate} & Exact/close & Complete in v1/v2. \\
+VIX beta & \texttt{vix\_beta\_252d\_candidate}, \texttt{twofactor\_vix\_beta\_252d\_candidate} & Exact/close & Final VIX-beta convention unset. \\
+Book-to-price & \texttt{annual\_book\_to\_market\_candidate} & Proxy & Candidate uses book-to-market proxy. \\
+Debt-to-EBITDA & \texttt{annual\_debt\_to\_ebitda\_candidate} & Proxy & Complete in v1/v2. \\
+Book leverage & \texttt{annual\_leverage\_candidate} & Proxy & Also overlaps market leverage proxy. \\
+Market leverage & \texttt{annual\_leverage\_candidate} & Proxy & Dropped from rank-safe IPCA due to redundancy. \\
+Profitability & \texttt{annual\_profitability\_candidate}, \texttt{quarterly\_profitability\_candidate} & Proxy & Annual and quarterly variants available. \\
+Distance-to-default & \texttt{annual\_naive\_dtd\_candidate}, \texttt{quarterly\_naive\_dtd\_candidate} & Proxy & No final DTD choice. \\
+Momentum variables & \texttt{daily\_equity\_momentum\_12\_2\_candidate} & Proxy & Equity momentum proxy only. \\
+Bond age & Not constructed & Missing & Could be built later if issue-date fields are approved. \\
+Face value & Not constructed & Missing & Requires approved face-value source. \\
+Duration & Not constructed & Missing & Required for closer paper replication and DtS scaling. \\
+Spread & Not constructed & Missing & Required for spread and DtS-related diagnostics. \\
+Value-at-risk & Not constructed & Missing & Not available in current panels. \\
+Bond volatility & Not constructed & Missing & Not available in current panels. \\
+\bottomrule
+\end{longtable}

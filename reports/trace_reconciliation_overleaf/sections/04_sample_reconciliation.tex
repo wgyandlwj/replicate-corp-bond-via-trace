@@ -1,0 +1,13 @@
+\section{Sample Reconciliation}
+
+The WRDS/TRACE paper sample anchor is 144,933 rows and 4,380 bonds over August 2003 through September 2020. The primary candidate panel and robustness panel are summarized in Table~\ref{tab:sample-reconciliation}.
+
+\input{tables/sample_reconciliation}
+
+The primary panel is \primarypanel{} with rule \texttt{paper\_like\_static36\_high\_coupon\_v1}. It has 144,641 rows and 4,362 CUSIP+symbol bonds, leaving a gap of -292 rows and -18 bonds relative to the paper anchor. It remains primary because it is closer to the sample anchor.
+
+The robustness panel is \robustpanel{} with rule \texttt{paper\_like\_static36\_high\_coupon\_nonextreme\_maturity1\_30\_v2\_diagnostic}. It has 143,881 rows and 4,353 CUSIP+symbol bonds, leaving a gap of -1,052 rows and -27 bonds. It remains a robustness panel because it improves Table I fit but moves farther from the row/bond anchor.
+
+\input{tables/table1_reconciliation}
+
+Important sample-rule caveats remain. The highest-coupon representative rule is month-local, but it is not explicitly stated in the automated paper-text extraction. The 36-month history screen is static/full-target-period and should be described as a reconciliation-engineering choice. Several other sample-rule components are plausible but not explicitly supported by the extracted paper text.

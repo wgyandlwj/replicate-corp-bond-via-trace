@@ -1,0 +1,14 @@
+\section{Research Goal}
+
+The goal of this project is to reconcile and audit a TRACE-based corporate bond return pipeline against the WRDS/TRACE reconciliation paper \citep{wrdsTraceReconciliation2022} and the modeling framework in \citet{kellyPalharesPruitt2023}. The objective is not to replicate ICE directly. Instead, the pipeline uses locally available TRACE, CRSP, Compustat, CRSP Treasury, CRSP market index, CBOE VIX, Fama-French, BBW factor, and original MATLAB-code inputs where available.
+
+The audit separates five tasks:
+\begin{enumerate}
+  \item sample reconciliation against the WRDS/TRACE paper anchor;
+  \item return construction and Table I distribution reconciliation;
+  \item characteristic construction and missing/proxy-variable documentation;
+  \item managed-portfolio construction, including the distinction between screening quintile portfolios and paper-style \(x_t\) objects;
+  \item model-comparison diagnostics for MKT, FF5, BBW4, and IPCA.
+\end{enumerate}
+
+Throughout, the report uses ``diagnostic'' in a literal sense. A diagnostic result is useful for choosing the next replication step, but it is not a final paper result.

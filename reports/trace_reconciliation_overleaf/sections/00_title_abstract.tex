@@ -1,0 +1,11 @@
+\title{Replicating and Reconciling Corporate Bond Return Diagnostics Using WRDS/TRACE}
+\author{TRACE Replication Audit}
+\date{\today}
+
+\maketitle
+
+\begin{abstract}
+This report documents a diagnostic replication and reconciliation exercise for a TRACE-based corporate bond return pipeline. The primary candidate panel closely matches the WRDS/TRACE paper sample anchor, while a separate robustness panel improves the Table I return-distribution fit at the cost of a larger sample-count gap. We mapped the original MATLAB replication code for \citet{kellyPalharesPruitt2023}, constructed paper-style characteristic-managed portfolio objects \(x_t = Z_t' r_t / N_t\), and ran audit-only MKT, FF5, BBW4, and IPCA model-comparison diagnostics. The current results are intended for supervision and method review. They are not final production model results, and no final panel, outcome, model, \(K\), scaling, winsorization, or distance-to-default choice has been made.
+\end{abstract}
+
+\clearpage

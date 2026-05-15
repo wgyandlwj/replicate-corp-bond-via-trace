@@ -1,0 +1,25 @@
+\begin{longtable}{p{0.22\textwidth}p{0.24\textwidth}p{0.15\textwidth}p{0.22\textwidth}p{0.11\textwidth}}
+\caption{Data Pipeline Summary}
+\label{tab:data-pipeline-summary}\\
+\toprule
+Input/source & Purpose & Status & Key validated output & Caveat \\
+\midrule
+\endfirsthead
+\toprule
+Input/source & Purpose & Status & Key validated output & Caveat \\
+\midrule
+\endhead
+TRACE bond trades and return candidates & Monthly bond return construction and candidate panel assembly & Available & Candidate analysis panels v1 and v2 & TRACE cleaning choices remain diagnostic \\
+CRSP Treasuries and risk-free inputs & Risk-free and Treasury-matched return candidates & Available & Treasury-inferred RF close to paper Table I RF mean & Final RF/excess choice unset \\
+CRSP monthly/daily stock & Equity market cap, volatility, beta, momentum, exchange filters & Available & Monthly equity model complete for v1/v2 & Equity-link coverage governs usable rows \\
+CRSP headers, names, events & Security identifiers and major-exchange checks & Available & Candidate sample screen inputs & Some paper filters ambiguous \\
+Bond--CRSP and CCM links & Map bonds to equities and Compustat firms & Available & PERMNO and GVKEY coverage in panels & Link conventions are replication choices \\
+Compustat annual/quarterly fundamentals & Accounting characteristics and DTD inputs & Available & Accounting model complete for v1/v2 & Missing/proxy variables remain \\
+CBOE VIX & VIX beta candidates & Available & VIX beta and two-factor VIX beta candidates & Final VIX-beta definition unset \\
+CRSP market index & Market-factor diagnostics & Available & TRACE EW MKT and CRSP-market checks & Final MKT factor unset \\
+Fama-French 5-factor file & FF5 observable-factor diagnostics & Available & FF5 common-window regressions & Percent units divided by 100 for audit \\
+BBW corporate bond factors & BBW4 observable-factor diagnostics & Available & BBW4 common-window regressions & Percent-like scaling is audit convention \\
+Original MATLAB code folder \texttt{jofl} & Method mapping for \(x_t\), \(W_t\), MKT, IPCA & Available & MATLAB-style rank-demeaned \(x_t\) construction & Full final MATLAB table not yet ported \\
+Internet Appendix & Method cross-checks and caveats & Available & Paper-style portfolio clarification & Manual review still recommended \\
+\bottomrule
+\end{longtable}

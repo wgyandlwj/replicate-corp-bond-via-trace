@@ -1,0 +1,19 @@
+\section{Model Comparison Diagnostics}
+
+The aligned four-model diagnostic compares TRACE equal-weight MKT, FF5, BBW4, and IPCA on the same common-window \(x_t\) sample. The common model window requested was July 2004 through December 2019. The BBW file is missing July 2004, so the aligned comparison uses 185 months from August 2004 through December 2019.
+
+The models are:
+\begin{itemize}
+  \item MKT: TRACE equal-weight bond-market diagnostic factor;
+  \item FF5: Fama-French \(Mkt-RF\), SMB, HML, RMW, and CMA factors;
+  \item BBW4: MKTBond, DRF, CRF, and LRF;
+  \item IPCA: the rank-safe 14-characteristic plus CONSTANT diagnostic design, with \(K=1,\ldots,5\).
+\end{itemize}
+
+\input{tables/four_model_aligned_comparison}
+
+The aligned v1 ranking is IPCA \(>\) BBW4 \(>\) TRACE EW MKT \(>\) FF5. V2 gives the same broad conclusion. IPCA \(K=5\) has the strongest diagnostic fit in both panels, but no final model or \(K\) is chosen.
+
+\input{tables/ipca_oos_summary}
+
+The out-of-sample interpretation requires care. The held-out-parameter diagnostic trains \(\Gamma\) on prior months but estimates test-month factor returns from test-month \(x_t\). This is a stability diagnostic, not strict return forecasting. Strict forecast diagnostics are weak and should be reported separately.

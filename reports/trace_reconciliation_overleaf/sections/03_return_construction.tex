@@ -1,0 +1,14 @@
+\section{Return Construction}
+
+The return pipeline carries total return, risk-free return proxies, and excess-return candidates. The current leading diagnostic outcome is \texttt{treasury\_tenor\_matched\_excess\_return\_candidate}. This is not a final outcome choice. The simple one-month risk-free excess return is also retained as a robustness candidate.
+
+The return-construction audits decomposed total return into a price-return component and a coupon-return component when available. The endpoint-price audit found no endpoint prices below 10 or above 200 in the selected sample, but identified 98 rows with beginning price below 20 and 128 rows with endpoint price jumps above 50 percent. The mean return decomposition for the selected sample was:
+\[
+\text{total return}=0.5814\%, \qquad
+\text{price return}=0.0415\%, \qquad
+\text{coupon component}=0.5400\%.
+\]
+
+The Table I reconciliation indicated that the Treasury-inferred risk-free return is close to the paper benchmark, while the remaining total-return and excess-return mismatch appears partly coupon and representative-rule driven. The highest-coupon representative rule raises selected returns relative to nonselected eligible alternatives; the paired selected-minus-nonselected differences were approximately \(+0.0682\%\) for total return, \(+0.0912\%\) for the coupon component, and \(-0.0230\%\) for the price-return component.
+
+No scaled returns, caps, winsorization, final return measure, or final excess-return measure were constructed.

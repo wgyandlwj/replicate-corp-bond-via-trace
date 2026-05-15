@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Sample Reconciliation Against WRDS/TRACE Anchor}
+\label{tab:sample-reconciliation}
+\begin{tabular}{lrrrrl}
+\toprule
+Sample & Rows & Bonds & Row gap & Bond gap & Role \\
+\midrule
+Paper anchor & 144,933 & 4,380 & 0 & 0 & Target \\
+v1 & 144,641 & 4,362 & -292 & -18 & Primary \\
+v2 & 143,881 & 4,353 & -1,052 & -27 & Robustness \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item Bonds are CUSIP+symbol bonds in the current audit. The paper-text audit found the exact bond identifier definition ambiguous in automated snippets.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

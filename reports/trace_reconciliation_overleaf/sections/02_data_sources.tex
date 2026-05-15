@@ -1,0 +1,7 @@
+\section{Data Sources}
+
+The audit integrates bond returns, equity data, accounting data, Treasury and risk-free returns, equity-market factors, and the original replication code. Table~\ref{tab:data-pipeline-summary} summarizes the major inputs and their roles.
+
+\input{tables/data_pipeline_summary}
+
+The factor inputs for the aligned four-model diagnostic are now locally available. The Fama-French 5-factor file is read from \texttt{data/inputs/factors/ff/F-F\_Research\_Data\_5\_Factors\_2x3.csv}; these returns are percent returns and were divided by 100 for audit regressions. The BBW corporate bond factor file is read from \texttt{data/inputs/factors/bbw/CorporateBondFactors\_WRDS.xlsx - Data.csv}; the values are treated as percent-like and divided by 100 for audit betas. These factor conventions remain audit choices rather than final paper conventions.

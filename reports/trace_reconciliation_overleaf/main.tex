@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{threeparttable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{natbib}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0em}
+
+\newcommand{\diagonly}{\textit{diagnostic only}}
+\newcommand{\primarypanel}{\texttt{candidate\_analysis\_panel\_v1}}
+\newcommand{\robustpanel}{\texttt{candidate\_analysis\_panel\_v2\_diagnostic}}
+
+\begin{document}
+
+\input{sections/00_title_abstract}
+\input{sections/01_research_goal}
+\input{sections/02_data_sources}
+\input{sections/03_return_construction}
+\input{sections/04_sample_reconciliation}
+\input{sections/05_characteristics}
+\input{sections/06_managed_portfolios}
+\input{sections/07_model_comparison}
+\input{sections/08_caveats_and_limitations}
+\input{sections/09_next_steps}
+
+\appendix
+\input{appendix/appendix_pipeline_scripts}
+\input{appendix/appendix_validation_checkpoints}
+\input{appendix/appendix_variable_dictionary}
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}

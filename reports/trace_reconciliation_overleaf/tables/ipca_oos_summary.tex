@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Held-Out-Parameter IPCA Diagnostic Summary}
+\label{tab:ipca-oos-summary}
+\begin{tabular}{lrrr}
+\toprule
+Panel & MKT held-out \(R^2\) & IPCA \(K=5\) held-out \(R^2\) & Strict forecast \(K=5\) \(R^2\) \\
+\midrule
+v1 & 0.964191 & 0.994458 & -0.003627 \\
+v2 & 0.965763 & 0.995647 & -0.004705 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item Held-out-parameter means \(\Gamma\) is trained on prior months, but test-month factors are estimated using test-month \(x_t\). It is not a strict forecast test.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
