@@ -1,0 +1,24 @@
+\section{Characteristics and Paper-Style \(x_t\) Managed Portfolios}
+\label{sec:xt}
+
+An important correction emerged from the MATLAB code mapping.  The early
+quintile long-short diagnostics were useful screening tools, but the
+paper-style managed portfolios are not simple quintile long-short returns.
+The MATLAB mapping indicates the object
+\[
+x_t = \frac{Z_t' r_t}{N_t},
+\]
+where \(Z_t\) is a matrix of rank-demeaned characteristics and \(r_t\) is the
+return vector.  The audit uses the transform variant
+\texttt{matlab\_tiedrank\_minus\_half}.
+
+For v1 and v2, the \(x_t\) construction covers 206 months, 16 characteristics, and
+3 outcomes.  It creates 19,776 \(x_t\) rows, 1,236 TRACE equal-weight MKT candidate
+rows, and 316,416 \(W_t\) rows.  IPCA matrices are feasible for 1,236 of 1,236
+panel/outcome/month combinations.
+
+For the ex-ante branch, \(x_t\) construction is also feasible.  It creates 8,160
+\(x_t\) rows and 130,560 \(W_t\) rows, with 510 of 510 IPCA matrices feasible.  The
+rank-safe plus CONSTANT W rank is 15 out of 15.
+
+\input{tables/xt_construction_summary}

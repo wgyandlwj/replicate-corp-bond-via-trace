@@ -1,0 +1,23 @@
+\section{TRACE Case-Study Design}
+\label{sec:trace_design}
+
+The case study builds a corporate bond strategy and model implementation
+pipeline using TRACE as the local bond data source.  The purpose is not merely
+to reproduce a table.  The purpose is to build a reusable data extraction,
+filtering, validation, and diagnostic modeling block that a future
+research-agent system could reproduce or extend.
+
+The pipeline separates eight stages.  First, it inventories and validates data
+sources.  Second, it constructs return candidates and excess-return candidates.
+Third, it reconciles the sample to a WRDS/TRACE paper anchor.  Fourth, it adds
+an ex-ante/data-uncertainty robustness branch.  Fifth, it builds or proxies
+characteristics from CRSP, Compustat, VIX, and DTD candidates.  Sixth, it maps
+the paper-style characteristic-managed portfolio object from MATLAB code.
+Seventh, it runs diagnostic MKT, FF5, BBW4, and IPCA model comparisons.  Eighth,
+it generates supervisor-facing reports and GitHub-ready sanitized
+documentation.
+
+This staged structure is important for LLM-assisted implementation.  It lets
+the system keep reconciliation choices, robustness choices, and final
+production choices separate.  In this report, all empirical model results are
+diagnostic and TRACE-local.

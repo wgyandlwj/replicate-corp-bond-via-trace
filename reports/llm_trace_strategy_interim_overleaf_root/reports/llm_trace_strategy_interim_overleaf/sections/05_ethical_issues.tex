@@ -1,0 +1,27 @@
+\section{Ethical Issues}
+
+The first ethical issue is licensed data.  WRDS/TRACE, CRSP, Compustat, factor
+files, paper PDFs, and replication code may be restricted by license or
+copyright.  Raw data should not be uploaded to public GitHub repositories or
+external services unless explicitly permitted.  The current GitHub release
+audit excludes raw inputs, derived panels, audit CSVs with identifiers, PDFs,
+MATLAB code, and local environment files.
+
+The second issue is LLM hallucination and hidden assumptions.  A model may
+invent a data field, misinterpret a filter, or present a diagnostic choice as
+final.  This is especially dangerous in empirical finance, where subtle
+look-ahead bias can materially change results.  The workflow therefore uses
+explicit validation reports, source checks, and human approval gates.
+
+The third issue is overclaiming.  The current results are TRACE-local
+diagnostics.  They are not exact ICE replications, final tradable factors, or
+production model-comparison tables.  The report must avoid implying that a
+profitable trading strategy has been finalized.  It should instead state that
+the TRACE block is a validated benchmark for an LLM-assisted implementation
+workflow.
+
+The fourth issue is data leakage.  Ex-post filters, future endpoint prices,
+static full-sample history screens, and realized return filters can create
+look-ahead bias.  The exante\_v0 branch is a first diagnostic response to this
+concern, but it is still not a final tradability panel.  Human approval is
+needed before any production strategy or public claim.

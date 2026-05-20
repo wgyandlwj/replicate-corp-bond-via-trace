@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Manual Workflow and Proposed LLM-Agent Mapping}
+\label{tab:agent_workflow_summary}
+\begin{threeparttable}
+\begin{tabular}{p{0.20\linewidth}p{0.28\linewidth}p{0.24\linewidth}p{0.16\linewidth}}
+\toprule
+Stage & Manual current workflow & Proposed agent & Human approval gate \\
+\midrule
+Research scope & User defines staged prompts & ResearchManagerAgent & Yes \\
+Paper parsing & ChatGPT/Codex interpret papers and appendix & PaperParserAgent & Yes \\
+Data inventory & Local schema and file audits & DataInventoryAgent & Yes \\
+Method mapping & MATLAB and paper-text mapping audits & MethodMappingAgent & Yes \\
+Implementation & Bounded Python scripts & CodeImplementationAgent & Yes \\
+Execution & Local command runs & ExecutionAgent & No \\
+Validation & Row counts, duplicate keys, Table I, \(x_t\), model checks & ValidationAgent & Yes \\
+Decision routing & Diagnostic versus final distinction & DecisionAgent & Yes \\
+Reporting & Overleaf and email summaries & ReportAgent & Yes \\
+Release audit & GitHub-safe documentation & ReleaseAuditAgent & Yes \\
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{table}

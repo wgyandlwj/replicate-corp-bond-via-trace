@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{TRACE-Local Data Pipeline Inputs}
+\label{tab:data_pipeline_summary}
+\begin{threeparttable}
+\begin{tabular}{p{0.23\linewidth}p{0.24\linewidth}p{0.13\linewidth}p{0.24\linewidth}p{0.10\linewidth}}
+\toprule
+Source/input & Purpose & Status & Validated/audit output & Caveat \\
+\midrule
+TRACE bond returns & Bond return candidates and endpoint prices & Available locally & Return candidate layers and candidate panels & Licensed data not redistributed \\
+CRSP Treasuries / RF & Risk-free and Treasury-matched excess returns & Available locally & Excess-return candidates & Final outcome not chosen \\
+CRSP monthly/daily stock & Equity characteristics and links & Available locally & Daily and monthly equity candidates & As-of timing documented \\
+Bond-CRSP and CCM links & Map bonds to firms and equities & Available locally & Candidate link fields & Link timing caveats \\
+Compustat annual/quarterly & Accounting characteristics & Available locally & Accounting candidates & Lag/as-of assumptions \\
+CBOE VIX & VIX beta diagnostics & Available locally & VIX beta candidates & Diagnostic only \\
+CRSP market index & Equity market inputs & Available locally & MKT preflight & TRACE EW MKT used diagnostically \\
+Fama-French 5 factors & FF5 model diagnostics & Available locally & FF5 aligned model rows & Percent returns divided by 100 \\
+BBW factors & Corporate bond factor diagnostics & Available locally & BBW4 aligned model rows & Percent-like scaling used \\
+MATLAB replication code & Method mapping for \(x_t\), \(W_t\), IPCA & Available locally & MATLAB mapping audits & Metadata placeholders \\
+Paper PDFs / appendix & Text alignment and variable definitions & Available locally & Paper/manual adjudication & Manual review still needed \\
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{table}

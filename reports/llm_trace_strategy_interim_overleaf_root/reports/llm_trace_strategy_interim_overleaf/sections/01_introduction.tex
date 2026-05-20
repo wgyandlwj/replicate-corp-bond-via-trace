@@ -1,0 +1,40 @@
+\section{Introduction}
+
+Empirical trading strategies are often described in research papers rather
+than delivered as clean production code.  A strategy may be split across prose,
+equations, sample filters, appendix tables, undocumented data transformations,
+and legacy replication scripts.  Implementing such a strategy requires more
+than translation from text to code.  It requires identifying the data, resolving
+ambiguous timing conventions, reproducing returns and characteristics,
+detecting look-ahead bias, validating against benchmark tables, and documenting
+which choices remain final versus diagnostic.
+
+Large language models are relevant because they can act as research
+infrastructure between the paper and the executable pipeline.  They can read
+method descriptions, suggest implementation plans, write bounded scripts,
+summarize validation outputs, and generate documentation.  However, LLMs can
+also hallucinate, hide assumptions, and produce plausible but incorrect code.
+For finance applications, those weaknesses are especially important because
+small data-alignment errors can generate large performance distortions.  The
+project therefore focuses on an LLM-assisted workflow with explicit validation
+and human approval gates.
+
+Corporate bond strategies provide a useful case study.  Corporate bond data
+are less straightforward than equity data: bond identifiers change, trades are
+irregular, return construction requires coupon and endpoint-price treatment,
+firm links must be matched to CRSP and Compustat, and many characteristics are
+only proxies for variables used in the literature.  The strategy environment
+also raises a data-availability issue.  ICE data are not available in this
+project environment, so the empirical block uses WRDS/TRACE.  The goal is not
+to claim an exact ICE-data replication.  The goal is to build a reliable
+\tracelocal{} extraction, filtering, validation, and model-diagnostic block
+that can serve as a benchmark for a future LLM research agent.
+
+Current progress is substantial.  The project has produced a primary TRACE
+candidate panel close to the WRDS/TRACE paper sample anchor, a Table-I
+robustness panel, and a separate ex-ante robustness branch motivated by
+data-uncertainty concerns.  It has mapped paper-style managed portfolios from
+MATLAB code and constructed \(x_t\) and \(W_t\) objects.  It has also run
+diagnostic MKT, FF5, BBW4, and IPCA model comparisons.  The rest of this
+interim report describes the background, project plan, evaluation plan,
+ethical issues, and remaining work.

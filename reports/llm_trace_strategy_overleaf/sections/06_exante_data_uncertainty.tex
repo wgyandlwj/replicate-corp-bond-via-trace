@@ -1,0 +1,37 @@
+\section{Ex-Ante / Data-Uncertainty Robustness}
+\label{sec:exante}
+
+The Open Bond Asset Pricing data-uncertainty note highlights a key issue:
+ex-post filters can create look-ahead bias.  A tradable portfolio should use
+only information available at portfolio formation.  The v1 and v2 panels are
+therefore best interpreted as reconciliation and model-diagnostic panels, not
+as final ex-ante tradable factor panels.
+
+To address this concern, we created a separate diagnostic ex-ante branch:
+\exante{}, with rule
+\texttt{trace\_exante\_rolling36\_high\_coupon\_v0\_diagnostic}.  The branch
+uses a rolling 36-month prior-history screen, avoids static full-sample
+history, avoids v2 non-extreme policy membership, avoids realized-return
+filters, avoids future endpoint price/date filters, and does not apply caps or
+winsorization.
+
+The branch has 88,574 rows and 4,148 CUSIP+symbol bonds across 170 active
+months.  The first selected month is 2006-08.  The paper-anchor gap is -56,359
+rows and -232 bonds, with zero duplicate selected keys.  It is much smaller by
+design because the rolling 36-month prior-history rule is genuinely as-of and
+is not tuned to match the paper anchor.
+
+Table-I-style diagnostics show total return mean 0.5966\%, inferred Treasury
+RF mean 0.4023\%, and Treasury-matched excess mean 0.1943\%.  Relative to v1,
+the branch retains 68,032 rows and removes 76,609 rows.  Retained rows have mean
+total return 0.5817\%, while removed rows have mean total return 0.5812\%,
+suggesting that the ex-ante filter is not simply selecting on realized return
+outcomes.
+
+The ex-ante branch preserves the broad model conclusion: IPCA \(>\) BBW4 \(>\)
+TRACE equal-weight MKT \(>\) FF5.  The diagnostic \(R^2\) values are 0.993290
+for IPCA \(K=5\), 0.714548 for BBW4, 0.636224 for TRACE equal-weight MKT, and
+0.390942 for FF5.  This branch should be reported as tradability/data-uncertainty
+robustness, not as a replacement for v1 or v2.
+
+\input{tables/exante_robustness_summary}

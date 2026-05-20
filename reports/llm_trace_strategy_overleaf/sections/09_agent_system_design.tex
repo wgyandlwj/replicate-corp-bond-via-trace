@@ -1,0 +1,46 @@
+\section{LLM Agent System Design}
+\label{sec:agent_system}
+
+The completed TRACE pipeline is a benchmark for a future LLM-assisted
+research-agent system.  The system would take papers, appendices, replication
+code, and available local datasets as inputs, and produce an auditable
+implementation plan, executable scripts, validation reports, decision gates,
+and supervisor-facing documentation.
+
+A natural architecture contains ten agents.  The
+\textit{ResearchManagerAgent} scopes the task, decomposes it into bounded
+subtasks, and tracks decision gates.  The \textit{PaperParserAgent} extracts
+equations, sample rules, table targets, and variable definitions.  The
+\textit{DataInventoryAgent} maps required variables to local data availability
+and flags licensed or missing inputs.  The \textit{MethodMappingAgent} maps
+paper text and replication code into implementable formulas.  The
+\textit{CodeImplementationAgent} writes bounded scripts.  The
+\textit{ExecutionAgent} runs scripts locally and captures logs.  The
+\textit{ValidationAgent} checks row counts, duplicates, leakage risks, and
+benchmark targets.  The \textit{DecisionAgent} separates diagnostic evidence
+from final choices.  The \textit{ReportAgent} writes tables and memos.  The
+\textit{ReleaseAuditAgent} prepares GitHub-safe documentation and excludes
+licensed data.
+
+The target workflow is:
+\[
+\text{paper/code input}
+\rightarrow \text{strategy specification}
+\rightarrow \text{data inventory}
+\rightarrow \text{implementation plan}
+\rightarrow \text{bounded scripts}
+\rightarrow \text{local execution}
+\rightarrow \text{validation}
+\rightarrow \text{repair}
+\rightarrow \text{human approval}
+\rightarrow \text{report/release}.
+\]
+
+Human approval gates remain essential.  They include final panel choice, final
+return definition, final model and \(K\), final winsorization/cap/scaling
+conventions, public GitHub release, and any claims about tradability or
+investment performance.
+
+The agent system should be evaluated on correctness, benchmark match, data
+reasoning, validation quality, human intervention count, cost and time,
+reproducibility, leakage detection, and report quality.

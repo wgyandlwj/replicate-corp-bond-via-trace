@@ -1,0 +1,24 @@
+\section{Current Output Summary}
+
+The current milestone produced a TRACE-local diagnostic benchmark rather than
+final production outputs.  The main folders are:
+
+\begin{longtable}{p{0.30\linewidth}p{0.58\linewidth}}
+\toprule
+Output area & Description \\
+\midrule
+\texttt{trace\_results\_summary\_package} & Supervisor-facing summary and aligned four-model update. \\
+\texttt{trace\_table1\_v1\_v2\_side\_by\_side} & v1/v2 sample and Table-I reconciliation diagnostics. \\
+\texttt{trace\_exante\_candidate\_panel\_v0} & Ex-ante branch manifest and Table-I diagnostics. \\
+\texttt{trace\_exante\_branch\_diagnostics} & v1/v2/exante comparison, model readiness, \(x_t\) feasibility, and compact ex-ante model diagnostics. \\
+\texttt{trace\_characteristic\_managed\_portfolio\_xt} & Paper-style \(x_t\), \(W_t\), and TRACE equal-weight MKT candidate construction. \\
+\texttt{trace\_four\_model\_common\_window\_aligned} & Common-window MKT, FF5, BBW4, and IPCA diagnostics. \\
+\texttt{trace\_ipca\_oos\_model\_comparison\_table} & Held-out-parameter and strict-forecast IPCA diagnostic summaries. \\
+\texttt{github\_release\_audit} & GitHub-safe keep/drop and release documentation audit. \\
+\bottomrule
+\end{longtable}
+
+Important caveats remain.  The results are TRACE-local diagnostics; ICE data
+are unavailable.  No final analysis-ready panel, return definition,
+excess-return definition, model, IPCA \(K\), DTD choice, scaling, cap,
+winsorization, or production trading strategy has been chosen.

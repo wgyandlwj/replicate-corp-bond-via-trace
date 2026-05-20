@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Manual LLM-Assisted Workflow and Future Agent Mapping}
+\label{tab:agent_workflow_summary}
+\begin{threeparttable}
+\begin{tabular}{p{0.18\linewidth}p{0.25\linewidth}p{0.22\linewidth}p{0.18\linewidth}p{0.10\linewidth}}
+\toprule
+Workflow stage & Manual version in current project & Future automated agent & Output artifact & Human gate \\
+\midrule
+Research scoping & User prompts and staged approvals & ResearchManagerAgent & Task plan & Yes \\
+Paper parsing & LLM-assisted reading of paper, appendix, and snippets & PaperParserAgent & Method digest & Yes \\
+Data inventory & Local file scans and schema checks & DataInventoryAgent & Data map & Yes \\
+Method mapping & MATLAB and report mapping audits & MethodMappingAgent & Formula map & Yes \\
+Implementation & Codex scripts 52--140 & CodeImplementationAgent & Bounded scripts & Yes \\
+Execution & Local Python runs & ExecutionAgent & Logs and outputs & No \\
+Validation & Row, key, Table I, \(x_t\), and model checks & ValidationAgent & Audit reports & Yes \\
+Decision routing & Explicit non-final choices & DecisionAgent & Recommendation memo & Yes \\
+Reporting & Overleaf and email summaries & ReportAgent & Draft report & Yes \\
+Release audit & GitHub-safe folder and docs & ReleaseAuditAgent & Clean release package & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item The current project used a human-supervised LLM workflow.  The future system should keep the same approval gates rather than silently promoting diagnostic outputs.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,20 @@
+\section{Pipeline Script Groups}
+\label{app:pipeline_scripts}
+
+The implementation was organized as bounded audit and construction scripts.
+Rather than treating the sequence as a monolithic replication, each stage had a
+specific purpose and an approval boundary.
+
+\begin{longtable}{p{0.22\linewidth}p{0.68\linewidth}}
+\toprule
+Stage & Script group summary \\
+\midrule
+Return candidates & TRACE endpoint-price and return-candidate construction, Treasury/risk-free integration, and endpoint diagnostics. \\
+Linking and characteristics & CRSP stock, Bond-CRSP link, CCM link, Compustat annual/quarterly fundamentals, daily equity features, VIX beta, and DTD candidates. \\
+Candidate panels & v1 sample-anchor panel, v2 Table-I robustness branch, and exante\_v0 data-uncertainty branch. \\
+Reconciliation audits & Table I comparison, paper-text alignment, manual adjudication, and decision-package reporting. \\
+Managed portfolios & Quintile diagnostics, MATLAB mapping, paper-style \(x_t=Z_t'r_t/N_t\), \(W_t\) diagnostics, and TRACE equal-weight MKT candidates. \\
+Model diagnostics & MKT, FF5, BBW4, IPCA K-grid, rank-safe plus CONSTANT design, held-out diagnostics, and aligned common-window comparison. \\
+Documentation and release & Overleaf reports, email summaries, sanitized GitHub documentation, data availability notes, and release audit. \\
+\bottomrule
+\end{longtable}

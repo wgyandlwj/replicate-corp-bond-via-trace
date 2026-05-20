@@ -1,0 +1,39 @@
+\section{Project Plan}
+
+The project plan has five milestones.  Milestone 1 is the completed TRACE
+case-study benchmark.  This stage built the local data extraction and filtering block,
+constructed v1, v2, and exante\_v0 diagnostic panels, mapped the paper-style
+\(x_t\) object, and ran diagnostic MKT, FF5, BBW4, and IPCA comparisons.
+Table~\ref{tab:trace_case_study_summary} summarizes the current case-study
+outputs.
+
+\input{tables/trace_case_study_summary}
+
+Milestone 2 abstracts the manual ChatGPT/Codex workflow into an agent
+architecture.  The proposed agents are ResearchManagerAgent, PaperParserAgent,
+DataInventoryAgent, MethodMappingAgent, CodeImplementationAgent,
+ExecutionAgent, ValidationAgent, DecisionAgent, ReportAgent, and
+ReleaseAuditAgent.  The architecture is designed around approval gates rather
+than full autonomy.
+
+Milestone 3 uses the agent to extract and implement trading strategies from
+papers, appendices, and replication code.  The TRACE benchmark provides the
+first test case, but the intended scope is broader than corporate bonds.  The
+agent should be asked to reproduce bounded parts of the pipeline and then apply
+the same paper-to-code process to additional strategy descriptions.
+
+Milestone 4 implements strategy and backtest modules.  This is where the
+project moves beyond data extraction and model diagnostics toward ex-ante
+portfolio formation, return evaluation, turnover, transaction-cost
+adjustments, drawdowns, and robustness checks.  Backtests should only be run
+after the benchmark pipeline is stable and leakage checks are explicit.
+
+Milestone 5 adds optimization or Bayesian search over strategy parameters,
+filters, model choices, and robustness designs.  This stage should only occur
+after the agent can reproduce diagnostic pipelines and backtests without hidden
+leakage.  It should be paired with reproducible reports and GitHub-safe
+releases.  The release agent must exclude licensed data and raw outputs,
+preserve data availability warnings, and create documentation that distinguishes
+diagnostics from final claims.
+
+\input{tables/agent_workflow_summary}

@@ -1,0 +1,25 @@
+\section{Limitations}
+\label{sec:limitations}
+
+The empirical case study is TRACE-local because ICE data are not available in
+this project environment.  It is not an exact ICE-paper replication and should
+not be presented as final production evidence for tradable factors.
+
+The v1, v2, and ex-ante panels are diagnostic panels.  No final
+analysis-ready panel has been created.  No final return, excess-return, model,
+IPCA \(K\), DTD variant, scaling, cap, or winsorization choice has been made.
+The ex-ante branch is smaller by design and is a robustness branch, not a
+replacement for the reconciliation panels.
+
+Several paper variables are missing or proxied in the current pipeline,
+including duration, spread, value-at-risk, bond volatility, industry
+portfolios, bond age, and face value.  FF5 and BBW4 factor definitions are
+available locally, but final paper claims should still review factor-source
+metadata and unit conventions.  Observable-factor \(R^2\) and IPCA total
+reconstruction \(R^2\) are diagnostic metrics.  Strict forecast diagnostics are
+weak.
+
+Finally, the LLM-agent system is not yet fully automated.  The current project
+used an LLM-assisted manual loop with human approval gates.  The completed
+TRACE pipeline is best understood as a benchmark and design target for future
+automation.

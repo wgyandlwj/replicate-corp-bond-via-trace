@@ -1,0 +1,60 @@
+\section{Data-Uncertainty and Ex-Ante Robustness Addendum}
+\label{sec:data_uncertainty_addendum}
+
+The Open Bond Asset Pricing data-uncertainty discussion motivates a separate
+ex-ante robustness check.  The concern is that filters based on future sample
+availability, future endpoint prices, realized returns, or ex-post cleaning
+rules can introduce look-ahead bias when the objective is to form tradable
+portfolios.  In response, we constructed a diagnostic branch whose inclusion
+rule uses only information available at, or before, the portfolio formation
+month.
+
+This branch does not replace the reconciliation panels used elsewhere in this
+report.  The primary panel, \primarypanel, remains the closest match to the
+WRDS/TRACE sample anchor.  The robustness panel, \robustpanel, remains the
+Table-I-improved diagnostic branch.  The new branch is instead a
+tradability/data-uncertainty robustness panel:
+\[
+\texttt{candidate\_analysis\_panel\_exante\_v0\_diagnostic},
+\]
+with rule
+\[
+\texttt{trace\_exante\_rolling36\_high\_coupon\_v0\_diagnostic}.
+\]
+
+The ex-ante branch uses the preliminary-characteristics layer as its source and
+replaces the static full-sample 36-month history screen with a rolling prior
+history screen.  At month \(t\), a bond must have at least 36 prior monthly
+return observations before the current return month.  The representative-bond
+rule remains the month-local CUSIP6 highest-coupon rule, with deterministic
+tie-breaking, but this rule is documented as an as-of timing caveat rather than
+a final tradability convention.
+
+The resulting branch has 88,574 rows and 4,148 CUSIP+symbol bonds across 170
+active months.  The first selected month is 2006-08.  Relative to the paper
+anchor of 144,933 rows and 4,380 bonds, the gap is -56,359 rows and -232 bonds.
+There are no duplicate selected keys.  The branch is much smaller by design:
+the rolling 36-month prior-history rule is genuinely as-of and is not tuned to
+match the paper sample anchor.
+
+Table-I-style diagnostics remain close enough to be informative but are not
+used to tune the branch.  The ex-ante total return mean is 0.5966\%, the
+inferred Treasury risk-free return mean is 0.4023\%, and the Treasury-matched
+excess return mean is 0.1943\%.  Relative to v1, the ex-ante branch retains
+68,032 rows and removes 76,609 rows.  The retained v1 rows have mean total
+return 0.5817\%, while the removed v1 rows have mean total return 0.5812\%.
+
+The model diagnostics preserve the broad conclusion from the v1 and v2 panels.
+Using the paper-style \(x_t = Z_t' r_t / N_t\) managed-portfolio object, the
+ex-ante branch ranks the models as
+\[
+\text{IPCA} > \text{BBW4} > \text{TRACE EW MKT} > \text{FF5}.
+\]
+The aligned diagnostic \(R^2\) values are 0.993290 for IPCA \(K=5\), 0.714548
+for BBW4, 0.636224 for TRACE equal-weight MKT, and 0.390942 for FF5.
+
+The interpretation is therefore narrow but useful.  The ex-ante branch directly
+addresses the data-uncertainty and look-ahead concern, and it shows that the
+main model-ranking conclusion is stable in a stricter as-of robustness sample.
+It should be reported as a tradability/data-uncertainty robustness branch, not
+as a replacement for v1 or v2 and not as a final production factor panel.

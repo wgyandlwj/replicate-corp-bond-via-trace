@@ -1,0 +1,138 @@
+\section{Background and Literature Review}
+
+\subsection{LLMs for Code Generation and Research Automation}
+
+Modern LLMs can generate code, explain code, repair syntax errors, and connect
+high-level instructions to software artifacts.  Code-generation systems such as
+Codex and AlphaCode show that large models can solve many programming tasks
+when supplied with clear prompts and feedback \cite{chen2021evaluating,li2023competition}.
+More recent agentic workflows combine reasoning and action, allowing models to
+alternate between planning, tool use, execution, and revision \cite{yao2022react,wang2023voyager}.
+These capabilities make LLMs attractive for empirical research workflows, where
+the task is often to convert a methodological description into scripts,
+intermediate outputs, validation checks, and reports.
+
+The same literature also motivates caution.  LLMs can hallucinate facts,
+invent citations, misread tables, or silently assume data fields that do not
+exist \cite{huang2023survey}.  In finance, a hallucinated variable definition
+or hidden look-ahead assumption can produce misleading performance.  Therefore
+the relevant research question is not whether an LLM can write plausible code,
+but whether an LLM-assisted system can produce auditable, validated, and
+reproducible strategy implementations under human supervision.
+
+\subsection{Paper-to-Code and Strategy Implementation}
+
+Trading-strategy papers are difficult to implement because the executable
+strategy is rarely contained in a single object.  A paper may specify the
+return definition in one section, the sample filters in another, variable
+definitions in an appendix, and model estimation in replication code.  Some
+details may be implicit in data vendor conventions.  The implementation
+problem is therefore a paper-to-code problem plus a data-engineering problem.
+
+An LLM-assisted system can help by decomposing a paper into structured tasks:
+identify target tables, extract sample rules, inventory required data, map
+variables to local fields, write construction scripts, validate intermediate
+outputs, and summarize discrepancies.  The system must also preserve
+uncertainty.  If a rule is only weakly supported by paper text, or if a local
+field is a proxy rather than an exact variable, the implementation should
+record that fact rather than presenting the choice as final.
+
+\subsection{Empirical Asset Pricing and Backtesting Challenges}
+
+Empirical asset pricing adds several implementation challenges.  Returns must
+be aligned to formation dates, accounting variables must be lagged, delisted or
+missing observations must be handled consistently, and portfolio formation
+rules must avoid future information.  Backtests can be distorted by
+survivorship bias, look-ahead bias, stale prices, ex-post outlier removal, or
+data revisions.  These problems are especially acute when implementing a
+strategy from text because the distinction between a diagnostic sample and a
+tradable sample may not be explicit.
+
+The current project therefore separates sample reconciliation from tradability
+robustness.  The v1 and v2 TRACE panels are used to reconcile a paper-style
+sample and return distribution.  The ex-ante branch is used to test a stricter
+as-of filtering rule.  This separation is central to the proposed
+LLM-assisted workflow: an agent should not collapse all empirical goals into a
+single panel.
+
+\subsection{Corporate Bond Data and TRACE/ICE Data Issues}
+
+Corporate bond data are harder to work with than standard equity panels.
+Bonds are issued by firms with multiple outstanding securities, trade
+over-the-counter, have coupon and maturity features, and may have sparse or
+stale prices.  Return construction requires careful endpoint treatment and
+coupon accrual.  Linking a bond to equity and accounting data requires bond
+identifier mappings, CRSP links, and Compustat links.
+
+The literature and replication code motivating this case study use corporate
+bond data and model-comparison objects that are not directly available in the
+current environment.  ICE data are not available.  TRACE is therefore used as
+the local corporate bond data source.  This creates an empirical constraint:
+the project can build a strong \tracelocal{} diagnostic implementation, but it
+cannot claim exact ICE replication.
+
+\subsection{Corporate Bond Factor Models: MKT, FF, BBW, and IPCA}
+
+The model diagnostics compare four model families.  The MKT benchmark is a
+single market factor.  In this project, the local diagnostic version is a TRACE
+equal-weight bond-market excess return.  The FF5 model uses the
+Fama-French five-factor structure \cite{famaFrench2015}.  The BBW4 model uses
+corporate bond factors from Bai, Bali, and Wen: MKTBond, DRF, CRF, and LRF
+\cite{baiBaliWen2019}.  IPCA uses characteristics directly to model conditional
+factor exposures, following the characteristics-as-covariances idea
+\cite{kellyPruittSu2019}.
+
+These models have different data requirements and different interpretations.
+Observable factor models regress managed portfolio returns on external factor
+returns.  IPCA uses a characteristic matrix and estimates latent factors and
+loadings.  In the current audit, observable-model \(R^2\) and IPCA total
+reconstruction \(R^2\) are aligned diagnostics, but they are not yet final
+paper model-comparison metrics.
+
+\subsection{Characteristic-Managed Portfolios and \(x_t\) Construction}
+
+The MATLAB code mapping clarified that the paper-style managed portfolio is
+not a simple quintile long-short return.  The relevant object is
+\[
+x_t = \frac{Z_t'r_t}{N_t},
+\]
+where \(Z_t\) is a matrix of rank-demeaned characteristics and \(r_t\) is the
+return vector.  The corresponding covariance object is
+\[
+W_t = \frac{Z_t'Z_t}{N_t}.
+\]
+This distinction matters for LLM-assisted implementation.  An LLM that only
+reads the words ``managed portfolio'' might implement quintile portfolios and
+miss the \(x_t\) construction in the replication code.  A robust agent must
+therefore inspect both paper text and code artifacts.
+
+\subsection{Data Uncertainty, Ex-Post Filtering, and Ex-Ante Filtering}
+
+The Open Bond Asset Pricing / PyBondLab data-uncertainty note motivates a
+separate ex-ante filtering check \cite{openBondAssetPricing}.  Ex-post filters
+can create look-ahead bias if they use future return availability, future
+endpoint prices, or realized return values to decide whether an asset enters a
+portfolio.  In contrast, ex-ante filtering uses information available at or
+before the formation date.
+
+This concern led to the exante\_v0 diagnostic branch in the TRACE case study.
+It replaces the static full-sample 36-month history screen with a rolling
+36-month prior-history rule and avoids v2 non-extreme return-policy
+membership.  The branch is much smaller than v1 and v2, but it directly tests
+whether the model conclusions survive a stricter data-uncertainty filter.
+
+\subsection{Human-in-the-Loop and Agentic Research Workflows}
+
+The current workflow was not fully autonomous.  It used a human-in-the-loop
+cycle: plan, implement, run, validate, summarize, and approve the next step.
+This is a feature rather than a limitation.  In empirical finance, final
+choices about sample definitions, return measures, winsorization, model
+selection, and tradability claims require human judgment.  A future
+research-agent system should automate routine work while preserving explicit
+human approval gates.
+
+The TRACE case study provides a benchmark for this agentic workflow.  It
+contains ambiguous paper text, missing data constraints, local data
+engineering, code mapping, robustness branches, and report generation.  These
+features make it a suitable test bed for evaluating whether LLM agents can
+support real empirical strategy implementation rather than toy examples.

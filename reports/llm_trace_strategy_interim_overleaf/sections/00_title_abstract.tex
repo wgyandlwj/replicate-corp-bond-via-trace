@@ -1,0 +1,36 @@
+\title{LLM-Assisted Extraction and Implementation of Corporate Bond Strategy Pipelines Using TRACE}
+\author{Interim Report}
+\date{\today}
+
+\maketitle
+
+\begin{abstract}
+This interim report describes progress on the project ``Using Large Language
+Models to Extract, Implement, and Optimize Trading Strategies.''  The project
+studies whether LLMs can help convert research artifacts---papers, appendices,
+equations, tables, and replication code---into executable, validated, and
+reproducible empirical trading-strategy pipelines.  The case study is a
+corporate bond asset-pricing pipeline.  Because ICE data are not available in
+the current project environment, the empirical data block is built using
+WRDS/TRACE and is treated as a \tracelocal{} diagnostic benchmark rather than
+an exact ICE-paper production replication.  This report should be read as the
+first-stage infrastructure and benchmark report: it establishes the
+\tracelocal{} data extraction, filtering, validation, and model-diagnostic
+block that will later support LLM-driven strategy extraction, ex-ante
+backtesting, and parameter optimization.
+
+The completed case-study block constructs and validates TRACE-based candidate
+panels, including a primary sample-reconciliation panel, a Table-I robustness
+panel, and an ex-ante/data-uncertainty robustness branch.  It maps the
+paper-style characteristic-managed portfolio object from MATLAB replication
+code, \(x_t=Z_t'r_t/N_t\), where \(Z_t\) contains rank-demeaned characteristics,
+and runs diagnostic MKT, FF5, BBW4, and IPCA model comparisons.  The current
+aligned model ranking is IPCA \(>\) BBW4 \(>\) TRACE equal-weight MKT \(>\)
+FF5, and the ex-ante branch preserves the same broad conclusion.  These
+results are diagnostic only: no final panel, return definition, model, IPCA
+\(K\), DTD variant, scaling, cap, winsorization, or production strategy has
+been chosen.  The next phase is to abstract the completed manual
+ChatGPT/Codex workflow into a semi-autonomous research-agent architecture and
+evaluate it against the TRACE benchmark before moving to strategy backtests and
+optimization.
+\end{abstract}

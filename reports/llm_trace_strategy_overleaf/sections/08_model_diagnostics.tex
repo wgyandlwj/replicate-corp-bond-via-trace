@@ -1,0 +1,34 @@
+\section{Model Diagnostics}
+\label{sec:model_diagnostics}
+
+The model diagnostics compare four families.  The MKT model uses a TRACE
+equal-weight bond-market diagnostic factor.  FF5 uses the Fama-French
+five-factor file with Mkt-RF, SMB, HML, RMW, and CMA.  BBW4 uses the
+Bai-Bali-Wen corporate bond factors MKTBond, DRF, CRF, and LRF.  IPCA uses
+the paper-style \(x_t\) and \(W_t\) objects.
+
+FF5 factors are available from
+\texttt{data/inputs/factors/ff/F-F\_Research\_Data\_5\_Factors\_2x3.csv}, with
+coverage 1963-07 to 2026-03, and percent returns are divided by 100 for audit
+regressions.  BBW4 factors are available from
+\texttt{data/inputs/factors/bbw/CorporateBondFactors\_WRDS.xlsx - Data.csv},
+with coverage 2002-08 to 2021-12.  They are treated as percent-like and divided
+by 100 for audit beta interpretation.
+
+The aligned common model window is 2004-08 through 2019-12, with 185 months.
+The missing BBW month is 2004-07.  For v1, the aligned diagnostic ranking is:
+IPCA \(K=5\) at 0.996043, IPCA \(K=4\) at 0.992520, IPCA \(K=3\) at 0.991530,
+IPCA \(K=2\) at 0.989266, IPCA \(K=1\) at 0.965062, BBW4 at 0.721573, TRACE
+equal-weight MKT at 0.626805, and FF5 at 0.336120.  For v2, the broad ranking
+is the same: IPCA \(K=5\) at 0.996908, BBW4 at 0.707707, TRACE equal-weight MKT
+at 0.622625, and FF5 at 0.360739.
+
+Observable-factor \(R^2\) and IPCA total reconstruction \(R^2\) are aligned
+diagnostic metrics, not final paper model-comparison choices.  The held-out
+parameter diagnostics are also strong: v1 rank-safe \(K=5\) held-out-parameter
+\(R^2\) is 0.994458, and v2 is 0.995647.  However, held-out-parameter \(R^2\)
+is not strict return forecasting because test-month factors are estimated using
+test-month \(x_t\).  Strict forecast diagnostics are weak.
+
+\input{tables/four_model_aligned_comparison}
+\input{tables/ipca_oos_summary}

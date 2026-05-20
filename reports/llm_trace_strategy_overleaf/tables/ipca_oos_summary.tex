@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{IPCA Held-Out-Parameter Diagnostics}
+\label{tab:ipca_oos}
+\begin{threeparttable}
+\begin{tabular}{lrrr}
+\toprule
+Panel & MKT \(R^2\) & IPCA \(K=5\) \(R^2\) & Interpretation \\
+\midrule
+v1 & 0.964191 & 0.994458 & Held-out parameter diagnostic \\
+v2 & 0.965763 & 0.995647 & Held-out parameter diagnostic \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Held-out-parameter \(R^2\) trains Gamma before the test month but estimates test-month factors using test-month \(x_t\).  It is not strict return forecasting; strict forecast diagnostics are weak.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

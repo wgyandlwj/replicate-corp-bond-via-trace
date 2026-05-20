@@ -269,3 +269,8 @@ jofl/
 !reports/trace_reconciliation_overleaf/
 !reports/trace_reconciliation_overleaf/**
 # END TRACE GITHUB RELEASE AUDIT IGNORE
+
+# Python cache files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/

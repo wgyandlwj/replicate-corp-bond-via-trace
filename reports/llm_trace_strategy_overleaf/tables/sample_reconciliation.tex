@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Sample Reconciliation Panels}
+\label{tab:sample_reconciliation}
+\begin{threeparttable}
+\begin{tabular}{lrrrrl}
+\toprule
+Panel & Rows & Bonds & Row gap & Bond gap & Role \\
+\midrule
+Paper anchor & 144{,}933 & 4{,}380 & 0 & 0 & Target benchmark \\
+v1 primary & 144{,}641 & 4{,}362 & -292 & -18 & Closest sample anchor \\
+v2 robustness & 143{,}881 & 4{,}353 & -1{,}052 & -27 & Better Table I fit \\
+exante\_v0 & 88{,}574 & 4{,}148 & -56{,}359 & -232 & Data-uncertainty robustness \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Bonds are CUSIP+symbol pairs.  The ex-ante branch is intentionally not tuned to the paper anchor.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

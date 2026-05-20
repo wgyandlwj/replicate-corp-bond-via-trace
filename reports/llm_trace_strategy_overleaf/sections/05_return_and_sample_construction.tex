@@ -1,0 +1,24 @@
+\section{Return and Sample Construction}
+\label{sec:return_sample}
+
+The TRACE-local pipeline carries total return candidates, price-return and
+coupon components, simple risk-free excess returns, and Treasury-matched excess
+returns.  The leading diagnostic outcome is
+\texttt{treasury\_tenor\_matched\_excess\_return\_candidate}, but no final
+return or excess-return choice is made.
+
+Two reconciliation branches are used.  The primary branch is \vone{} with rule
+\texttt{paper\_like\_static36\_high\_coupon\_v1}.  It contains 144,641 rows
+and 4,362 CUSIP+symbol bonds, compared with the paper anchor of 144,933 rows
+and 4,380 bonds.  Its gap is -292 rows and -18 bonds, so it remains the
+primary sample-anchor panel.
+
+The robustness branch is \vtwo{} with rule
+\texttt{paper\_like\_static36\_high\_coupon\_nonextreme\_maturity1\_30\_v2\_diagnostic}.
+It contains 143,881 rows and 4,353 CUSIP+symbol bonds.  Its gap is -1,052 rows
+and -27 bonds.  It improves Table-I return-distribution fit but is farther from
+the sample anchor, so it remains a robustness branch rather than a replacement
+for v1.
+
+\input{tables/sample_reconciliation}
+\input{tables/table1_reconciliation}

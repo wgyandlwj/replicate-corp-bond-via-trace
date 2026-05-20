@@ -1,0 +1,17 @@
+\section{Data Sources and the ICE Constraint}
+\label{sec:data_sources}
+
+\subsection{Why TRACE Instead of ICE?}
+
+ICE corporate bond data are not available in this project environment.  The
+local empirical block therefore uses WRDS/TRACE-linked data and related public
+or licensed inputs available in the project.  This means the outputs are
+\tracelocal{} diagnostics.  They should not be described as exact ICE-data
+replications or final production paper tables.
+
+The objective is still valuable: the case study constructs a reliable TRACE
+implementation block.  This block tests whether an LLM-assisted workflow can
+extract methodology from papers and code, map it onto available data, validate
+the resulting panels, and produce transparent model diagnostics.
+
+\input{tables/data_pipeline_summary}

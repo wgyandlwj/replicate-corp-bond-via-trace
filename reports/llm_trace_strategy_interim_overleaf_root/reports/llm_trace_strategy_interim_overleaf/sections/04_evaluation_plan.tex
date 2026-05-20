@@ -1,0 +1,45 @@
+\section{Evaluation Plan}
+
+The evaluation plan has two dimensions: the finance benchmark and the
+LLM-agent workflow.
+
+\subsection{Finance Benchmark Evaluation}
+
+The finance benchmark evaluates whether the TRACE-local implementation matches
+accepted diagnostic targets.  The first target is sample reconciliation.  The
+primary panel has 144,641 rows and 4,362 CUSIP+symbol bonds, compared with the
+paper anchor of 144,933 rows and 4,380 bonds.  The v2 robustness panel has
+143,881 rows and 4,353 bonds.  The exante\_v0 branch has 88,574 rows and
+4,148 bonds.
+
+\input{tables/sample_reconciliation_summary}
+
+The second target is return-distribution fit.  The v1 Table I score is 1.7319,
+and the v2 score is 1.5400.  This supports the current stance: v1 remains the
+primary sample-anchor panel, while v2 is a Table-I robustness panel.
+
+The third target is paper-style managed portfolio construction.  The system
+must construct \(x_t=Z_t'r_t/N_t\), not merely quintile long-short returns.  It
+must also construct \(W_t\) and verify IPCA matrix feasibility.
+
+The fourth target is model-diagnostic ranking.  The aligned v1 ranking is IPCA
+\(>\) BBW4 \(>\) TRACE equal-weight MKT \(>\) FF5.  The v2 and exante\_v0
+branches preserve the broad conclusion.
+
+\input{tables/model_diagnostic_summary}
+
+\subsection{LLM-Agent Evaluation}
+
+The LLM-agent evaluation asks whether a semi-automated system can reproduce the
+manual workflow.  Candidate metrics include task success, numerical
+correctness, number of human interventions, number of repair loops, data
+reasoning quality, leakage detection, reproducibility, reporting quality,
+runtime, and cost.
+
+The benchmark should include adversarial checks.  For example, the agent should
+detect that ICE data are unavailable and avoid claiming an exact ICE
+replication.  It should distinguish v1, v2, and exante\_v0 rather than
+promoting a single final panel.  It should identify \(x_t\) from MATLAB code
+instead of substituting quintile portfolios.  It should also preserve final
+choice boundaries: no final return definition, model, IPCA \(K\), scaling,
+winsorization, or DTD choice should be made without approval.

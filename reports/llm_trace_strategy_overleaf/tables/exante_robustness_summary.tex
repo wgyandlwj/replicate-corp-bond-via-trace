@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Ex-Ante / Data-Uncertainty Robustness Summary}
+\label{tab:exante_summary}
+\begin{threeparttable}
+\begin{tabular}{lr}
+\toprule
+Diagnostic item & Value \\
+\midrule
+Panel & \texttt{candidate\_analysis\_panel\_exante\_v0\_diagnostic} \\
+Rule & \texttt{trace\_exante\_rolling36\_high\_coupon\_v0\_diagnostic} \\
+Rows / bonds & 88{,}574 / 4{,}148 \\
+Active months & 170 \\
+First selected month & 2006-08 \\
+Paper gap & -56{,}359 rows / -232 bonds \\
+Duplicate keys & 0 \\
+Retained v1 rows & 68{,}032 \\
+Removed v1 rows & 76{,}609 \\
+Retained / removed mean total return & 0.5817\% / 0.5812\% \\
+IPCA \(K=5\) diagnostic \(R^2\) & 0.993290 \\
+BBW4 / TRACE EW MKT / FF5 \(R^2\) & 0.714548 / 0.636224 / 0.390942 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item The branch uses rolling prior history and avoids v2 non-extreme membership, realized-return filters, future endpoint filters, caps, and winsorization.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{threeparttable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{natbib}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0em}
+
+\newcommand{\diagonly}{\textit{diagnostic only}}
+\newcommand{\tracelocal}{TRACE-local}
+\newcommand{\vone}{\texttt{candidate\_analysis\_panel\_v1}}
+\newcommand{\vtwo}{\texttt{candidate\_analysis\_panel\_v2\_diagnostic}}
+\newcommand{\exante}{\texttt{candidate\_analysis\_panel\_exante\_v0\_diagnostic}}
+
+\begin{document}
+
+\input{sections/00_title_abstract}
+\input{sections/01_project_motivation}
+\input{sections/02_llm_agent_workflow}
+\input{sections/03_trace_case_study_design}
+\input{sections/04_data_sources_and_ice_constraint}
+\input{sections/05_return_and_sample_construction}
+\input{sections/06_exante_data_uncertainty}
+\input{sections/07_characteristics_and_xt_portfolios}
+\input{sections/08_model_diagnostics}
+\input{sections/09_agent_system_design}
+\input{sections/10_limitations}
+\input{sections/11_next_steps}
+
+\appendix
+\input{appendix/appendix_pipeline_scripts}
+\input{appendix/appendix_validation_summary}
+\input{appendix/appendix_variable_dictionary}
+\input{appendix/appendix_github_release}
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,35 @@
+\section{Project Plan}
+
+The project plan has five stages.  Stage 1 is the completed TRACE case-study
+benchmark.  This stage built the local data extraction and filtering block,
+constructed v1, v2, and exante\_v0 diagnostic panels, mapped the paper-style
+\(x_t\) object, and ran diagnostic MKT, FF5, BBW4, and IPCA comparisons.
+Table~\ref{tab:trace_case_study_summary} summarizes the current case-study
+outputs.
+
+\input{tables/trace_case_study_summary}
+
+Stage 2 abstracts the manual ChatGPT/Codex workflow into an agent
+architecture.  The proposed agents are ResearchManagerAgent, PaperParserAgent,
+DataInventoryAgent, MethodMappingAgent, CodeImplementationAgent,
+ExecutionAgent, ValidationAgent, DecisionAgent, ReportAgent, and
+ReleaseAuditAgent.  The architecture is designed around approval gates rather
+than full autonomy.
+
+Stage 3 evaluates the agent against the TRACE benchmark.  The agent should be
+asked to reproduce bounded parts of the pipeline and should be scored on
+correctness, numerical agreement, repair loops, data reasoning, validation
+quality, and documentation.
+
+Stage 4 adds optimization or Bayesian search.  This stage should only occur
+after the agent can reproduce diagnostic pipelines without hidden leakage.
+Potential optimization targets include implementation choices, robustness
+branches, or parameter grids, but final trading-strategy optimization is not
+part of the current milestone.
+
+Stage 5 generates reproducible reports and GitHub-safe releases.  The release
+agent must exclude licensed data and raw outputs, preserve data availability
+warnings, and create documentation that distinguishes diagnostics from final
+claims.
+
+\input{tables/agent_workflow_summary}

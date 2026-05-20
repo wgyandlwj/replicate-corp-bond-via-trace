@@ -1,0 +1,25 @@
+\section{Variable Dictionary and Caveats}
+\label{app:variables}
+
+\begin{longtable}{p{0.28\linewidth}p{0.24\linewidth}p{0.38\linewidth}}
+\toprule
+Field or object & Role & Caveat \\
+\midrule
+\texttt{total\_return\_candidate} & Total return diagnostic outcome & Final return choice not made. \\
+\texttt{simple\_rf1m\_excess\_return\_candidate} & Simple RF excess return diagnostic & Carried as robustness. \\
+\texttt{treasury\_tenor\_matched\_excess\_return\_candidate} & Leading diagnostic excess return & Leading diagnostic only, not final. \\
+\texttt{price\_return} & Price component & Diagnostic component, not standalone final return. \\
+\texttt{coupon\_return\_component} & Coupon component & Used in return diagnostics and bias checks. \\
+\texttt{remaining\_maturity\_years} & Maturity characteristic/screen & As-of timing caveat. \\
+\texttt{begin\_cpn\_rt}, \texttt{end\_cpn\_rt} & Coupon fields & Used for high-coupon representative rule; timing caveat documented. \\
+\texttt{annual\_book\_to\_market\_candidate} & Book-to-price proxy & Proxy mapping. \\
+\texttt{annual\_leverage\_candidate} & Leverage proxy & Used in broad diagnostics; one rank-safe drop duplicates market leverage. \\
+\texttt{annual\_naive\_dtd\_candidate} & Annual DTD candidate & Diagnostic only; no final DTD choice. \\
+\texttt{quarterly\_naive\_dtd\_candidate} & Quarterly DTD candidate & Diagnostic only; no final DTD choice. \\
+\(x_t\) & Paper-style managed portfolio object & \(x_t=Z_t'r_t/N_t\), not quintile long-short. \\
+\(W_t\) & Characteristic covariance object & \(W_t = Z_t'Z_t/N_t\); rank-safe design used diagnostically. \\
+\bottomrule
+\end{longtable}
+
+Variables not constructed or only weakly proxied include duration, spread,
+value-at-risk, bond volatility, industry portfolios, bond age, and face value.

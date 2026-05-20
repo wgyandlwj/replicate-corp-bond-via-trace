@@ -1,0 +1,34 @@
+\title{LLM-Assisted Extraction and Implementation of Corporate Bond Strategy Pipelines Using TRACE}
+\author{Diagnostic Research Report}
+\date{\today}
+
+\maketitle
+
+\begin{abstract}
+This report reframes the TRACE corporate bond work as a case study in
+LLM-assisted strategy extraction and implementation.  Many empirical trading
+strategies are distributed across papers, appendices, equations, data
+definitions, and legacy replication code.  Converting those artifacts into a
+validated executable pipeline requires data inventory, method interpretation,
+implementation, validation, and reporting.  We use a corporate bond asset
+pricing pipeline as the benchmark case study.  ICE data are not available in
+this project environment, so the empirical block is built locally from TRACE,
+CRSP, Compustat, CRSP Treasuries, CBOE VIX, Fama-French factors, BBW factors,
+and mapped MATLAB replication code.  The result is a \tracelocal{} data
+extraction, filtering, validation, and model-diagnostic block rather than a
+final ICE-paper production replication.
+
+The case study constructs and compares three diagnostic panels: v1 as the
+sample-anchor reconciliation panel, v2 as a Table-I-improved robustness panel,
+and an ex-ante/data-uncertainty branch using a rolling prior-history screen.
+It then maps the paper-style managed portfolio object from MATLAB code,
+\(x_t=Z_t'r_t/N_t\), where \(Z_t\) contains rank-demeaned characteristics, and
+runs diagnostic MKT, FF5, BBW4, and IPCA model comparisons.  The aligned
+\tracelocal{} model ranking is IPCA \(>\) BBW4 \(>\) TRACE equal-weight MKT
+\(>\) FF5, and the ex-ante branch preserves the same broad order.  All results
+are diagnostic and audit-oriented: no final panel, return definition, model,
+IPCA \(K\), DTD variant, scaling, cap, or winsorization choice is made.  The
+workflow provides a blueprint for a future semi-autonomous research agent that
+parses papers and code, inventories data, implements bounded scripts, validates
+outputs, routes human approval gates, and generates reproducible reports.
+\end{abstract}

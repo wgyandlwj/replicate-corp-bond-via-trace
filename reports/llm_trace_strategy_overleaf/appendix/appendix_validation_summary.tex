@@ -1,0 +1,23 @@
+\section{Validation Summary}
+\label{app:validation_summary}
+
+Major validation milestones included duplicate-key checks, panel row-count
+reconciliation, Table-I diagnostics, source-file non-modification checks,
+forbidden-column checks, safe-write checks for new diagnostic branches, \(x_t/W_t\)
+matrix feasibility, factor availability audits, IPCA rank diagnostics, and
+GitHub release audits.
+
+\begin{longtable}{p{0.24\linewidth}p{0.20\linewidth}p{0.46\linewidth}}
+\toprule
+Validation target & Status & Notes \\
+\midrule
+v1 panel & Passed & 144,641 rows, 4,362 CUSIP+symbol bonds, duplicate keys 0. \\
+v2 panel & Passed & 143,881 rows, 4,353 CUSIP+symbol bonds, duplicate keys 0. \\
+exante\_v0 branch & Passed & 88,574 rows, 4,148 CUSIP+symbol bonds, duplicate keys 0. \\
+Table I reconciliation & Diagnostic & v1 closer to sample anchor; v2 improves Table I score from 1.7319 to 1.5400. \\
+\(x_t\) construction & Passed & v1/v2: 1,236/1,236 feasible matrices; exante\_v0: 510/510 feasible matrices. \\
+Factor availability & Passed & FF5 and BBW4 files available locally; scaling documented for audit regressions. \\
+IPCA rank design & Diagnostic & rank\_safe14\_plus\_constant used as primary diagnostic design; no final K chosen. \\
+Release audit & Diagnostic & Raw data, derived data, audit CSVs, PDFs, MATLAB code, and local environment files excluded from clean release. \\
+\bottomrule
+\end{longtable}

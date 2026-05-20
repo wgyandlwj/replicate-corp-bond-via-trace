@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{TRACE Case-Study Progress Summary}
+\label{tab:trace_case_study_summary}
+\begin{threeparttable}
+\begin{tabular}{p{0.28\linewidth}p{0.58\linewidth}}
+\toprule
+Component & Current diagnostic output \\
+\midrule
+Primary reconciliation panel & v1: 144,641 rows and 4,362 CUSIP+symbol bonds. \\
+Table-I robustness panel & v2: 143,881 rows and 4,353 CUSIP+symbol bonds. \\
+Ex-ante robustness panel & exante\_v0: 88,574 rows and 4,148 CUSIP+symbol bonds. \\
+ICE constraint & ICE data are unavailable; empirical block is TRACE-local. \\
+Managed portfolio object & Paper-style \(x_t=Z_t'r_t/N_t\), with rank-demeaned characteristics. \\
+Model diagnostics & Aligned ranking: IPCA \(>\) BBW4 \(>\) TRACE equal-weight MKT \(>\) FF5. \\
+Final-choice status & No final panel, return, model, \(K\), DTD, scaling, cap, or winsorization choice. \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item This table summarizes diagnostic progress, not final production strategy outputs.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

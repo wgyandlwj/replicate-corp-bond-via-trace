@@ -1,0 +1,19 @@
+\section{LLM-Assisted Workflow}
+\label{sec:llm_workflow}
+
+The current project used a manual LLM-assisted loop.  ChatGPT supplied
+high-level research plans and approval prompts; Codex implemented local
+scripts, ran validations, inspected outputs, repaired issues, and generated
+documentation.  The user reviewed each stage and approved the next bounded
+task.  This produced an explicit audit trail: each script had a narrow purpose,
+each branch was labeled diagnostic, and major choices were not silently
+promoted into final production outputs.
+
+This manual loop motivates a future automated or semi-automated agent system.
+The future system would split the workflow into specialized agents: a paper
+parser, data inventory agent, method mapping agent, code implementation agent,
+execution agent, validation agent, decision agent, report agent, and release
+audit agent.  Table~\ref{tab:agent_workflow_summary} summarizes the mapping
+from the current manual version to a future agent architecture.
+
+\input{tables/agent_workflow_summary}

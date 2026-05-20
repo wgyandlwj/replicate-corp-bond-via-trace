@@ -1,0 +1,22 @@
+\section{Next Steps}
+\label{sec:next_steps}
+
+The immediate next step is supervisor review of the reframed report.  The main
+decision is whether to report v1 as primary, v2 as Table-I robustness, and
+exante\_v0 as data-uncertainty robustness.  A second decision is whether the
+TRACE-local aligned model ranking is sufficient for the next report draft, or
+whether the exact final-paper MATLAB model table should be ported more
+literally first.
+
+Further empirical extensions include building missing duration, spread,
+industry, bond-age, face-value, value-at-risk, and bond-volatility variables;
+reviewing final return and excess-return conventions; deciding whether to use
+annual DTD, quarterly DTD, both, or neither; and producing production-style
+tables only after final choices are approved.
+
+The broader systems next step is to build an MVP LLM research-agent
+orchestration layer using the completed TRACE pipeline as the benchmark.  The
+agent should reproduce the staged workflow, explicitly detect look-ahead risks,
+route human approval gates, and generate both executable outputs and
+publication-ready documentation.  A later extension can compare the ex-ante
+filtering approach with PyBondLab or Open Bond Asset Pricing workflows.

@@ -1,0 +1,27 @@
+\section{Project Motivation}
+\label{sec:motivation}
+
+The broader project is not simply a corporate bond replication exercise.  The
+central question is whether an LLM-assisted system can extract, implement,
+validate, and optimize empirical trading strategies from research artifacts.
+Those artifacts often include prose descriptions, equations, tables,
+appendices, variable definitions, data filters, and legacy code.  Even when a
+strategy is conceptually clear, implementation requires many nontrivial
+decisions: which datasets are available, which filters are ex-ante, how
+returns are aligned, how characteristics are lagged, which validation targets
+are appropriate, and where human approval is needed.
+
+Large language models are useful here as intermediate compilers between
+research artifacts and executable workflows.  They can propose implementation
+plans, identify ambiguous assumptions, create scripts, summarize validation
+outputs, and produce documentation.  They cannot remove the need for data
+licenses, empirical judgment, or human approval.  The practical target is a
+semi-autonomous workflow in which an LLM-driven research agent accelerates the
+paper-to-pipeline loop while keeping explicit audit trails and decision gates.
+
+The TRACE corporate bond case study is the benchmark implementation block for
+this project.  It is complex enough to stress the system: the paper uses
+corporate bond returns, equity and accounting characteristics, risk-free and
+Treasury inputs, managed portfolios, observable factor models, and IPCA.  It
+also requires careful distinction between replication, TRACE-local diagnostic
+construction, and ex-ante tradability robustness.

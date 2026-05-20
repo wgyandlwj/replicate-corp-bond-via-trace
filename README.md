@@ -1,37 +1,88 @@
-# TRACE Corporate Bond Return Replication Diagnostics
+# replicate_corp_bond_via_trace
 
-This repository contains code and sanitized documentation for a TRACE-local corporate bond return reconciliation and model-diagnostic pipeline.
+## Raw TRACE CSV to Parquet
 
-## Status
-
-Current status: diagnostic replication and audit. No final analysis-ready panel, final return measure, final excess-return measure, final model, final K, final DTD choice, scaling, cap, or winsorization choice has been made.
-
-## Data Availability Warning
-
-Raw WRDS/TRACE, CRSP, Compustat, CBOE, Fama-French, BBW, paper PDF, and MATLAB replication-code inputs are not redistributed. Users must obtain restricted data through their own licenses.
-
-## Quick Start
+Set up the local Python environment:
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
-Populate licensed inputs under `data/inputs/`, then run the relevant pipeline scripts in `scripts/`.
+Convert raw yearly TRACE Enhanced BTDS CSV files into raw string-only Parquet
+files:
 
-## Folder Structure
+```bash
+.venv/bin/python scripts/convert_trace_raw_csv_to_parquet.py
+```
 
-- `scripts/`: pipeline and audit scripts.
-- `docs/`: sanitized GitHub documentation.
-- `reports/trace_reconciliation_overleaf/`: Overleaf-ready report.
-- `data/README.md`: placeholder only; raw and derived data are excluded.
+The converter leaves the original CSV files in `data/` untouched and writes:
 
-## Sanitized Result Snapshot
+```text
+data/parquet_raw/btds/year=2002/trace_enhanced_btds_2002_raw.parquet
+data/parquet_raw/btds/year=2003/trace_enhanced_btds_2003_raw.parquet
+...
+```
 
-- v1 primary panel: 144,641 rows / 4,362 bonds.
-- v2 robustness panel: 143,881 rows / 4,353 bonds.
-- Aligned diagnostic model ranking: IPCA > BBW4 > TRACE EW MKT > FF5.
+Validate all yearly Parquet files and write a report:
 
-## Citations
+```bash
+.venv/bin/python scripts/validate_trace_raw_parquet.py
+```
 
-Citation metadata in `reports/trace_reconciliation_overleaf/references.bib` should be verified before final release.
+For a slower full row-count check against the original CSV files:
+
+```bash
+.venv/bin/python scripts/validate_trace_raw_parquet.py --check-csv-row-count
+```
+
+Convert the raw TRACE master file into raw string-only Parquet:
+
+```bash
+.venv/bin/python scripts/convert_trace_master_to_parquet.py
+```
+
+This leaves `data/trace_master_file.csv` untouched and writes:
+
+```text
+data/parquet_raw/master/trace_master_file.parquet
+```
+
+Validate the master Parquet file:
+
+```bash
+.venv/bin/python scripts/validate_trace_master_parquet.py
+```
+
+## Step 3: Raw Data Audit
+
+Create raw BTDS audit reports:
+
+```bash
+.venv/bin/python scripts/audit_raw_btds_parquet.py
+```
+
+Create raw TRACE master audit reports:
+
+```bash
+.venv/bin/python scripts/audit_trace_master_parquet.py
+```
+
+Create raw BTDS-to-master linkage audit reports:
+
+```bash
+.venv/bin/python scripts/audit_btds_master_linkage.py
+```
+
+## Step 4: Memory-Safe Cleaning Skeleton
+
+Run the DuckDB skeleton for one month with one-month buffers:
+
+```bash
+.venv/bin/python scripts/05_clean_trace_memory_safe_skeleton.py --target-year 2007 --target-month 1 --overwrite
+```
+
+The skeleton intentionally performs only one audited removal stage:
+blank/null `cusip_id`. It keeps the wide raw rows in DuckDB `raw_window`,
+uses a narrow `work_window` for cleaning keys and typed helpers, then joins
+back to `raw_window` once for final output.
